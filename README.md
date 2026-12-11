@@ -1,9 +1,13 @@
 # Dotfiles
 Personal dotfiles, including scripts to install programs on both Ubuntu and Arch Linux, gitconfig, zshrc, and iTerm2 profile settings for macOS
 
-## macOS
+## Setup
 
-See [`mac/README.md`](mac/README.md) for the list of apps and `mac/setup.sh` to set up a new Mac.
+Each OS has its own folder with a `README.md` (apps, tools and download links) and a `setup.sh`:
+
+- macOS -> [`mac/`](mac/README.md)
+- Ubuntu -> [`ubuntu/`](ubuntu/README.md)
+- Arch Linux -> [`arch-linux/`](arch-linux/README.md)
 
 Secrets (tokens, API keys) are never committed: put them in `~/.zshrc.local`, which `.zshrc` sources.
 

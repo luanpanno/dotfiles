@@ -24,8 +24,14 @@ alias setup-dev2="npm i && drop-db-2 && create-db-2"
 [ -f "$HOME/.zshrc.local" ] && source "$HOME/.zshrc.local"
 
 # ==== EVERYTHING ELSE ====
-source /opt/homebrew/opt/spaceship/spaceship.zsh
-source /opt/homebrew/share/zsh-autosuggestions/zsh-autosuggestions.zsh
+# Prompt + autosuggestions: Homebrew paths on macOS, Oh My Zsh custom dir on Linux
+ZSH_CUSTOM="${ZSH_CUSTOM:-$ZSH/custom}"
+for f in /opt/homebrew/opt/spaceship/spaceship.zsh "$ZSH_CUSTOM/themes/spaceship-prompt/spaceship.zsh"; do
+  [ -f "$f" ] && source "$f" && break
+done
+for f in /opt/homebrew/share/zsh-autosuggestions/zsh-autosuggestions.zsh "$ZSH_CUSTOM/plugins/zsh-autosuggestions/zsh-autosuggestions.zsh"; do
+  [ -f "$f" ] && source "$f" && break
+done
 
 SPACESHIP_NODE_SHOW=false
 SPACESHIP_PACKAGE_SHOW=false
@@ -65,7 +71,6 @@ load-nvmrc() {
 add-zsh-hook chpwd load-nvmrc
 load-nvmrc
 export PATH="/opt/homebrew/opt/postgresql@15/bin:$PATH"
-source /opt/homebrew/opt/spaceship/spaceship.zsh
 export PATH="/opt/homebrew/opt/redis@6.2/bin:$PATH"
 
 # Added by Antigravity
@@ -78,4 +83,4 @@ export PATH="$HOME/.antigravity/antigravity/bin:$PATH"
 export BUN_INSTALL="$HOME/.bun"
 export PATH="$BUN_INSTALL/bin:$PATH"
 
-. "$HOME/.local/bin/env"
+[ -f "$HOME/.local/bin/env" ] && . "$HOME/.local/bin/env"
