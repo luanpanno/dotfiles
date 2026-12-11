@@ -15,6 +15,13 @@ alias drop-db-1="psql -c 'DROP DATABASE optylon;'"
 alias drop-db-2="psql -c 'DROP DATABASE optylon_dev1;'"
 alias create-db-1="psql -c 'CREATE DATABASE optylon WITH TEMPLATE base STRATEGY FILE_COPY;'"
 alias create-db-2="psql -c 'CREATE DATABASE optylon_dev1 WITH TEMPLATE base STRATEGY FILE_COPY;'"
+alias setup-dev1="npm i && drop-db-1 && create-db-1"
+alias setup-dev2="npm i && drop-db-2 && create-db-2"
+
+# ==== SECRETS ====
+# Tokens and other private exports (NPM_TOKEN, API tokens, ...) live in
+# ~/.zshrc.local, which is NOT tracked in this repo.
+[ -f "$HOME/.zshrc.local" ] && source "$HOME/.zshrc.local"
 
 # ==== EVERYTHING ELSE ====
 source /opt/homebrew/opt/spaceship/spaceship.zsh
@@ -62,4 +69,13 @@ source /opt/homebrew/opt/spaceship/spaceship.zsh
 export PATH="/opt/homebrew/opt/redis@6.2/bin:$PATH"
 
 # Added by Antigravity
-export PATH="/Users/luanpanno/.antigravity/antigravity/bin:$PATH"
+export PATH="$HOME/.antigravity/antigravity/bin:$PATH"
+
+# bun completions
+[ -s "$HOME/.bun/_bun" ] && source "$HOME/.bun/_bun"
+
+# bun
+export BUN_INSTALL="$HOME/.bun"
+export PATH="$BUN_INSTALL/bin:$PATH"
+
+. "$HOME/.local/bin/env"
