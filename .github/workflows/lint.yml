@@ -1,0 +1,18 @@
+name: Lint
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  shellcheck:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: ShellCheck setup scripts
+        run: shellcheck --severity=warning mac/setup.sh ubuntu/setup.sh arch-linux/setup.sh
+      - name: Check .zshrc syntax
+        run: |
+          sudo apt-get install -y zsh >/dev/null
+          zsh -n .zshrc
